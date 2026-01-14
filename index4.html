@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لـ Camilly</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffb6c1 0%, #ffc0cb 30%, #ffe4e1 60%, white 100%);
+            color: #5a2d3e;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            width: 100%;
+            animation: fadeInDown 1s ease-out;
+        }
+        
+        .name-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            font-size: 4.5rem;
+            color: #b03060;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            letter-spacing: 2px;
+        }
+        
+        .hearts {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .heart {
+            color: #ff4d6d;
+            font-size: 3rem;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        .heart:nth-child(2) {
+            animation-delay: 0.2s;
+            color: #ff8fa3;
+        }
+        
+        .heart:nth-child(3) {
+            animation-delay: 0.4s;
+            color: #ffb3c1;
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            color: #8b3a5c;
+            margin-top: 10px;
+            font-style: italic;
+        }
+        
+        .button-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 60vh;
+            width: 100%;
+            animation: fadeIn 1.5s ease-out;
+        }
+        
+        .message-btn {
+            background: linear-gradient(145deg, #ff4d6d, #b03060);
+            color: white;
+            border: none;
+            padding: 22px 50px;
+            font-size: 1.8rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 20px rgba(176, 48, 96, 0.3);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .message-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(176, 48, 96, 0.4);
+        }
+        
+        .message-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+        
+        .message-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #b03060, #ff4d6d);
+            border-radius: 50px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        
+        .message-btn:hover::after {
+            opacity: 1;
+        }
+        
+        .message-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            animation: fadeIn 0.5s ease-out;
+        }
+        
+        .message-content {
+            background: linear-gradient(135deg, #fff0f3, white);
+            max-width: 800px;
+            width: 100%;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.7s ease-out;
+        }
+        
+        .message-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px dashed #ffb3c1;
+        }
+        
+        .message-title {
+            font-size: 2.2rem;
+            color: #b03060;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .close-btn {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .close-btn:hover {
+            background: #b03060;
+            transform: rotate(90deg);
+        }
+        
+        .message-text {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #5a2d3e;
+            text-align: justify;
+            padding: 10px;
+        }
+        
+        .message-text p {
+            margin-bottom: 20px;
+        }
+        
+        .signature {
+            text-align: left;
+            font-size: 1.5rem;
+            color: #b03060;
+            margin-top: 30px;
+            font-style: italic;
+            font-weight: bold;
+            padding-top: 20px;
+            border-top: 2px dashed #ffb3c1;
+        }
+        
+        .hearts-footer {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 30px;
+        }
+        
+        .footer-heart {
+            color: #ff4d6d;
+            font-size: 1.8rem;
+            animation: float 3s infinite ease-in-out;
+        }
+        
+        .footer-heart:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+        
+        .footer-heart:nth-child(3) {
+            animation-delay: 1s;
+        }
+        
+        .footer-heart:nth-child(4) {
+            animation-delay: 1.5s;
+        }
+        
+        footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #8b3a5c;
+            font-size: 1.1rem;
+            padding: 20px;
+            width: 100%;
+            animation: fadeIn 2s ease-out;
+        }
+        
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3rem;
+            }
+            
+            .heart {
+                font-size: 2.2rem;
+            }
+            
+            .message-btn {
+                padding: 18px 40px;
+                font-size: 1.5rem;
+            }
+            
+            .message-content {
+                padding: 25px;
+            }
+            
+            .message-title {
+                font-size: 1.8rem;
+            }
+            
+            .message-text {
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .heart {
+                font-size: 1.8rem;
+            }
+            
+            .subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .message-btn {
+                padding: 15px 30px;
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="name-container">
+                <h1>camilly</h1>
+                <div class="hearts">
+                    <div class="heart"><i class="fas fa-heart"></i></div>
+                    <div class="heart"><i class="fas fa-heart"></i></div>
+                    <div class="heart"><i class="fas fa-heart"></i></div>
+                </div>
+            </div>
+            <p class="subtitle">MESSAGE FOR CAMILLY❤️</p>
+        </header>
+        
+        <div class="button-container">
+            <button class="message-btn" id="showMessage">
+                <i class="fas fa-envelope-open-text"></i> press her to open the message</button>
+        </div>
+        
+        <div class="hearts-footer">
+            <div class="footer-heart"><i class="fas fa-heart"></i></div>
+            <div class="footer-heart"><i class="fas fa-heart"></i></div>
+            <div class="footer-heart"><i class="fas fa-heart"></i></div>
+            <div class="footer-heart"><i class="fas fa-heart"></i></div>
+        </div>
+        
+        <footer>
+            <p>صنع من القلب لـ camilly - كل الحقوق محفوظة 2023</p>
+        </footer>
+    </div>
+    
+    <div class="message-modal" id="messageModal">
+        <div class="message-content">
+            <div class="message-header">
+                <h2 class="message-title">
+                    <i class="fas fa-heart"></i> MESSAGE FOR LITTLE PRINSSES CAMILLY
+                </h2>
+                <button class="close-btn" id="closeModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="message-text">
+                <p>Okayy I don’t know what to say it is the first time in my life i smth like this but really camilly this message for you and how you make my life be crazy and more funny than i used to you came in a hard time in my life i was having alot if things that i fight alone and no one know about it you came knock my door and open the door with your hand grab a chair and you just sit down beside my heart that seem crazy like oh hell no from the day i text you I don’t even think we will be so close but everything move so fast i know you for one month and 13 days i think really it’s the most gorgeous month I live in i want say thank you for all of this for your vibes your smile that make smile directly your eyes that look at me and see if i am steering or what i do for how you make your schedule suitable for my time thank you for your believing in me thank you for you alot if things in me that I didn’t know about it and after close a call with you or a video i say what i did in my life to met girl like you who this someone i helped and allah sent you to me a girl i don’t know that she even exist a girl that look so different than every girl in my life you came light my heart and every single minute in my life maybe you feel smth weird because i tell you i am fall in love i say in my self don’t tell here she will not believe you dumb ass but i told anyway because like they say love come with any permission haha and after asked you about your feelings you say you don’t love the relationship with far distance and I respect your decision and say maybe your not her type but no problem and I don’t know why i didn’t feel sad or bad like your so peaceful and pure and when i talk with about this again you didn’t get mad you say this gonna push you away so i stoped talking about it because I don’t want to lose you as the friend and when you if you don’t want to talk with me again it’s okay i sayed in my self if I stopped talking to you that will hurt me not healing me and I found it’s the right choice you’re a good person who think about people alot and there feeling first and i am not lying you’re like me in everything and when we make this test about the soulmate i just want tell you i found her she is you and I don’t mean like a girlfriend like a friend like the one you will find her always with you like the one you will find her in every single moment in your life your this person I don’t care we are together we are friends only that i care is you to be good and happy see your pretty smile ever day and i am with in your bad days before good days i am with if you don’t want talk if you to be alone if you have smth that you don’t know what to do it until i die and the dust cover my body my soul will be with you , you are not a normal friend to me you become a part of me there’s alot things i want tell you about and i will say it to you when i become in front of you or when you come to Egypt maybe it will take time but i will figure out smth to see in real life for one minute.</p>
+                
+                <div class="signature">ALWAYES AND FOREVER FREINDS❤️</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // عناصر DOM
+        const showMessageBtn = document.getElementById('showMessage');
+        const messageModal = document.getElementById('messageModal');
+        const closeModalBtn = document.getElementById('closeModal');
+        
+        // فتح الرسالة عند الضغط على الزر
+        showMessageBtn.addEventListener('click', () => {
+            messageModal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        });
+        
+        // إغلاق الرسالة
+        closeModalBtn.addEventListener('click', () => {
+            messageModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        
+        // إغلاق الرسالة عند النقر خارجها
+        messageModal.addEventListener('click', (e) => {
+            if (e.target === messageModal) {
+                messageModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // إغلاق الرسالة بمفتاح Escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                messageModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // تأثيرات إضافية عند التمرير
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const rate = scrolled * -0.5;
+            
+            // تأثير حركة طفيفة للخلفية
+            document.body.style.backgroundPosition = `0px ${rate}px`;
+        });
+    </script>
+</body>
+</html>
